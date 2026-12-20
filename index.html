@@ -272,22 +272,25 @@
     <p>by Creatividadartificial</p>
   </footer>
 
-  <script>
+    <script>
     function activarPantallaCompleta() {
-      const urlActual = encodeURIComponent(window.location.href);
-      window.location.href = `https://youtube.com{urlActual}`;
+      var urlActual = encodeURIComponent(window.location.href);
+      var destino = 'https://youtube.com' + urlActual;
+      window.location.href = destino;
     }
 
     function buscarEnYouTube(event) {
       event.preventDefault();
-      const query = document.getElementById('searchInput').value.trim();
+      var query = document.getElementById('searchInput').value.trim();
       if (query) {
-        window.location.href = `https://youtube.com{encodeURIComponent(query)}`;
+        var busqueda = encodeURIComponent(query);
+        window.location.href = 'https://youtube.com' + busqueda;
       } else {
         window.location.href = 'https://youtube.com';
       }
     }
   </script>
+
 
 </body>
 </html>
