@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tesla YouTube Hub</title>
+  <style>
+    :root {
+      --bg-color: #0d0d0f;
+      --card-bg: #18181c;
+      --card-hover: #232329;
+      --text-main: #f4f4f6;
+      --text-muted: #8e8e98;
+      --accent-red: #e31937;
+      --accent-yt: #ff0000;
+      --border-color: #2c2c35;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 40px;
+    }
+
+    /* Encabezado con Logo de Tesla */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tesla-logo {
+      width: 34px;
+      height: 34px;
+      fill: var(--accent-red);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .status-badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Contenedor Central */
+    main {
+      max-width: 820px;
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Botón Pantalla Completa */
+    .fullscreen-btn {
+      background: linear-gradient(135deg, #1f1f26, #141418);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 22px 28px;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .fullscreen-btn:hover {
+      border-color: var(--accent-red);
+      background: #222229;
+    }
+
+    .fullscreen-btn span.hint {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Buscador rápido */
+    .search-box {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-yt);
+    }
+
+    .search-box button {
+      background: var(--accent-yt);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .search-box button:hover {
+      opacity: 0.9;
+    }
+
+    /* Tarjetas de acceso directo */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 32px 28px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .dot-yt {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-yt);
+      display: inline-block;
+    }
+
+    .dot-music {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff4e45;
+      display: inline-block;
+    }
+
+    /* Pie de página sutil */
+    footer {
+      text-align: center;
+      padding-top: 16px;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.8px;
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <!-- Logo SVG minimalista de Tesla -->
+      <svg class="tesla-logo" viewBox="0 0 342 35" xmlns="http://w3.org">
+        <path d="M0 .1a9.7 9.7 0 0 0 7 7h11l.5.1v27.6h6.8V7.3L26 7h11a9.8 9.8 0 0 0 7-7H0zm238.6 0h-6.8v34.8H263a9.7 9.7 0 0 0 6-6.8h-30.3V0zm-52.3 6.8c3.6-1 6.6-3.8 7.4-6.9l-38.1.1v20.6h31.1v7.2h-24.4a13.6 13.6 0 0 0-8.7 7h39.9v-21h-31.2v-7h24zm116.2 28h6.7v-14h24.6v14h6.7v-21h-38zM85.3 7h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zm0 13.8h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zm0 14.1h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zM308.5 7h26a9.6 9.6 0 0 0 7-7h-40a9.6 9.6 0 0 0 7 7z"/>
+      </svg>
+      <span class="brand-title">Media Hub</span>
+    </div>
+    <div class="status-badge">Usar solo estacionado (P)</div>
+  </header>
+
+  <main>
+    <!-- Botón de Pantalla Completa para el navegador del Tesla -->
+    <button class="fullscreen-btn" onclick="activarPantallaCompleta()">
+      <span>⛶ Activar Pantalla Completa</span>
+      <span class="hint">Toca "Ir al sitio" en el aviso</span>
+    </button>
+
+    <!-- Barra de búsqueda rápida -->
+    <form class="search-box" onsubmit="buscarEnYouTube(event)">
+      <input type="text" id="searchInput" placeholder="Buscar videos, canales o música en YouTube..." autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Accesos directos con sesión Premium -->
+    <div class="grid">
+      <a href="https://youtube.com" class="card">
+        <div class="card-title"><span class="dot-yt"></span> YouTube</div>
+        <div class="card-desc">Abre YouTube oficial para iniciar sesión con tu cuenta Premium, ver suscripciones y reproducir sin anuncios.</div>
+      </a>
+
+      <a href="https://youtube.com" class="card">
+        <div class="card-title"><span class="dot-music"></span> YouTube Music</div>
+        <div class="card-desc">Accede a tus playlists, mezclas y música en alta calidad con tu suscripción.</div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>by Creatividadartificial</p>
+  </footer>
+
+  <script>
+    function activarPantallaCompleta() {
+      const urlActual = encodeURIComponent(window.location.href);
+      window.location.href = `https://youtube.com{urlActual}`;
+    }
+
+    function buscarEnYouTube(event) {
+      event.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) {
+        window.location.href = `https://youtube.com{encodeURIComponent(query)}`;
+      } else {
+        window.location.href = 'https://youtube.com';
+      }
+    }
+  </script>
+
+</body>
+</html>
